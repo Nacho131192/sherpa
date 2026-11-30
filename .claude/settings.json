@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./PENDIENTES-SHERPA.pdf)",
+      "Read(./maquetas/**)"
+    ]
+  }
+}
