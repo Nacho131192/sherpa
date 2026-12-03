@@ -738,13 +738,81 @@ footer{padding-bottom:88px!important}
 <div class="a-field"><label for="a-int">Me interesa</label>
 <select id="a-int"><option>Entrenamiento funcional</option><option>Entrenamiento personal</option><option>Nutrición</option><option>Embarazo activo</option><option>Postparto</option><option>Entrenamiento para niños</option><option>Entrenamiento oncológico y patologías</option><option>Entrenamiento para mayores</option></select></div>
 <button type="submit" class="a-btn a-btn-p" style="justify-content: center; margin-top: 8px">Reservar clase de prueba</button>
-<p style="margin: 0; font-size: 12px; color: #8E8E86">Al enviar aceptas la política de privacidad. Solo te contactaremos para tu clase.</p>
+<p style="margin: 0; font-size: 12px; color: #8E8E86">Al enviar aceptas la <a href="privacidad.html" style="color: inherit">política de privacidad</a>. Solo te contactaremos para tu clase.</p>
 </form>
 </div>
 </section>
 
 <!-- MAPA -->
-<div class="a-ph" style="height: 320px; border-left: 0; border-right: 0">Mapa · Google Maps embebido con la ubicación del box</div>
+<div id="mapa" class="a-ph" style="height: 360px; border-left: 0; border-right: 0; padding: 0; position: relative">
+<div id="mapa-aviso" style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px; max-width: 520px">
+<span class="a-label" style="color: #FEBD59">Cómo llegar</span>
+<span style="font-family: 'Archivo', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #EEEAE2">Calle Evaristo Corral 1 · 18680 Salobreña, Granada</span>
+<span style="font-size: 13px; letter-spacing: 0; text-transform: none; line-height: 1.5">El mapa de Google Maps está desactivado porque no has aceptado las cookies de terceros. Más información en la <a href="cookies.html" style="color: inherit">política de cookies</a>.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<button type="button" id="mapa-cargar" class="a-btn a-btn-p" style="width: auto">Aceptar cookies y ver mapa</button>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Evaristo+Corral+1%2C+18680+Salobre%C3%B1a%2C+Granada" target="_blank" rel="noopener" class="a-btn" style="width: auto; color: #EEEAE2; border: 1px solid rgba(238,234,226,.3)">Abrir en Google Maps</a>
+</div>
+</div>
+</div>
+<!-- BANNER DE COOKIES -->
+<div id="ck-banner" role="dialog" aria-modal="false" aria-labelledby="ck-title" hidden style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 640px; margin: 0 auto; background: #171917; color: #EEEAE2; border: 1px solid rgba(238,234,226,.16); box-shadow: 0 12px 32px rgba(0,0,0,.5); padding: 24px; box-sizing: border-box">
+<span id="ck-title" class="a-label" style="color: #FEBD59">Cookies</span>
+<p style="margin: 10px 0 18px; font-size: 14px; line-height: 1.55; color: #C8C8C0">Usamos un mapa de Google Maps para mostrar dónde está el centro. Si lo aceptas, Google recibirá datos de tu navegador y podrá instalar sus cookies. Si lo rechazas, la web funciona igual y verás la dirección en texto. Puedes cambiar tu elección cuando quieras en "Configurar cookies", al pie de la página. Más información en la <a href="cookies.html" style="color: #FEBD59">política de cookies</a>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" id="ck-rechazar" class="a-btn" style="flex: 1 1 160px; justify-content: center; background: transparent; color: #EEEAE2; border: 1px solid #EEEAE2">Rechazar</button>
+<button type="button" id="ck-aceptar" class="a-btn" style="flex: 1 1 160px; justify-content: center; background: transparent; color: #EEEAE2; border: 1px solid #EEEAE2">Aceptar</button>
+</div>
+</div>
+<script>
+(function () {
+  var KEY = 'sherpa-consent', MAX = 365 * 24 * 60 * 60 * 1000;
+  var banner = document.getElementById('ck-banner');
+  var mapa = document.getElementById('mapa');
+  var avisoHTML = mapa.innerHTML;
+  function leer() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY));
+      if (v && (v.estado === 'aceptado' || v.estado === 'rechazado') && Date.now() - v.fecha < MAX) return v.estado;
+    } catch (e) {}
+    return null;
+  }
+  function guardar(estado) {
+    try { localStorage.setItem(KEY, JSON.stringify({ estado: estado, fecha: Date.now() })); } catch (e) {}
+  }
+  function cargarMapa() {
+    if (mapa.querySelector('iframe')) return;
+    mapa.innerHTML = '<iframe title="Mapa: Sherpa, Calle Evaristo Corral 1, Salobreña" src="https://maps.google.com/maps?q=Calle+Evaristo+Corral+1,+18680+Salobre%C3%B1a,+Granada&amp;z=16&amp;output=embed" style="border: 0; width: 100%; height: 100%; display: block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+  }
+  function quitarMapa() {
+    if (!mapa.querySelector('iframe')) return;
+    mapa.innerHTML = avisoHTML;
+    enlazarBoton();
+  }
+  function decidir(estado) {
+    guardar(estado);
+    banner.hidden = true;
+    if (estado === 'aceptado') cargarMapa(); else quitarMapa();
+  }
+  function enlazarBoton() {
+    var b = document.getElementById('mapa-cargar');
+    if (b) b.addEventListener('click', function () { decidir('aceptado'); });
+  }
+  enlazarBoton();
+  document.getElementById('ck-aceptar').addEventListener('click', function () { decidir('aceptado'); });
+  document.getElementById('ck-rechazar').addEventListener('click', function () { decidir('rechazado'); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#configurar-cookies"]');
+    if (!a) return;
+    e.preventDefault();
+    banner.hidden = false;
+    document.getElementById('ck-rechazar').focus();
+  });
+  var estado = leer();
+  if (estado === 'aceptado') cargarMapa();
+  if (estado === null || location.hash === '#configurar-cookies') banner.hidden = false;
+})();
+</script>
 
 <!-- FOOTER -->
 <footer style="padding: 64px 0 40px">
@@ -756,7 +824,7 @@ footer{padding-bottom:88px!important}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="a-label" style="color: #8E8E86">Box</span><a href="#metodo" style="text-decoration: none">Método</a><a href="#servicios" style="text-decoration: none">Servicios</a><a href="#horarios" style="text-decoration: none">Horarios</a><a href="#nutricion" style="text-decoration: none">Nutrición</a><a href="#tarifas" style="text-decoration: none">Tarifas</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="a-label" style="color: #8E8E86">Síguenos</span><a href="#" style="text-decoration: none">Instagram</a><a href="#" style="text-decoration: none">TikTok</a><a href="#" style="text-decoration: none">YouTube</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="a-label" style="color: #8E8E86">Legal</span><a href="#" style="text-decoration: none">Aviso legal</a><a href="#" style="text-decoration: none">Privacidad</a><a href="#" style="text-decoration: none">Cookies</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="a-label" style="color: #8E8E86">Legal</span><a href="aviso-legal.html" style="text-decoration: none">Aviso legal</a><a href="privacidad.html" style="text-decoration: none">Privacidad</a><a href="cookies.html" style="text-decoration: none">Cookies</a><a href="#configurar-cookies" style="text-decoration: none">Configurar cookies</a></div>
 </div>
 <div style="padding-top: 24px; font-size: 13px; color: #8E8E86">© 2026 Sherpa Programing</div>
 </div>
