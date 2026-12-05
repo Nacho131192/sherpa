@@ -732,14 +732,31 @@ footer{padding-bottom:88px!important}
 <span style="overflow-wrap: anywhere"><a href="tel:+34679113609" style="color: inherit">679 11 36 09</a> · <a href="mailto:demond985985@gmail.com" style="color: inherit">demond985985@gmail.com</a></span>
 </div>
 </div>
-<form style="background: #0C0D0C; color: #EEEAE2; padding: 40px; display: flex; flex-direction: column; gap: 20px">
-<div class="a-field"><label for="a-nombre">Nombre</label><input id="a-nombre" type="text" autocomplete="name"></div>
-<div class="a-field"><label for="a-tel">Teléfono</label><input id="a-tel" type="tel" autocomplete="tel" placeholder="600 000 000"></div>
+<form id="a-form" style="background: #0C0D0C; color: #EEEAE2; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+<div class="a-field"><label for="a-nombre">Nombre</label><input id="a-nombre" type="text" autocomplete="name" required></div>
+<div class="a-field"><label for="a-tel">Teléfono</label><input id="a-tel" type="tel" autocomplete="tel" placeholder="600 000 000" required></div>
 <div class="a-field"><label for="a-int">Me interesa</label>
 <select id="a-int"><option>Entrenamiento funcional</option><option>Entrenamiento personal</option><option>Nutrición</option><option>Embarazo activo</option><option>Postparto</option><option>Entrenamiento para niños</option><option>Entrenamiento oncológico y patologías</option><option>Entrenamiento para mayores</option></select></div>
+<div id="a-salud" hidden><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #C8C8C0; cursor: pointer"><input id="a-salud-ok" type="checkbox" style="flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: #FEBD59">Doy mi consentimiento expreso para que Sherpa Programing trate la información de salud que se deduce del programa elegido, solo para orientarme y concertar la clase de prueba. Puedo retirarlo cuando quiera.</label></div>
 <button type="submit" class="a-btn a-btn-p" style="justify-content: center; margin-top: 8px">Reservar clase de prueba</button>
-<p style="margin: 0; font-size: 12px; color: #8E8E86">Al enviar aceptas la <a href="privacidad.html" style="color: inherit">política de privacidad</a>. Solo te contactaremos para tu clase.</p>
+<p style="margin: 0; font-size: 12px; color: #8E8E86">Se abrirá WhatsApp con tu solicitud ya escrita: solo tienes que enviarla. Al hacerlo aceptas la <a href="privacidad.html" style="color: inherit">política de privacidad</a>. Solo te contactaremos para tu clase.</p>
 </form>
+<script>
+(function () {
+  var f = document.getElementById('a-form'), s = document.getElementById('a-int'),
+      box = document.getElementById('a-salud'), ok = document.getElementById('a-salud-ok'),
+      salud = ['Embarazo activo', 'Postparto', 'Entrenamiento oncológico y patologías'];
+  function upd() { var on = salud.indexOf(s.value) > -1; box.hidden = !on; ok.required = on; if (!on) ok.checked = false; }
+  s.addEventListener('change', upd); upd();
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = 'Hola, quiero reservar mi clase de prueba en Sherpa.\nNombre: ' + document.getElementById('a-nombre').value.trim() +
+            '\nTeléfono: ' + document.getElementById('a-tel').value.trim() + '\nMe interesa: ' + s.value;
+    if (!box.hidden) m += '\nDoy mi consentimiento expreso para que tratéis la información de salud relacionada con este programa.';
+    window.open('https://wa.me/34679113609?text=' + encodeURIComponent(m), '_blank', 'noopener');
+  });
+})();
+</script>
 </div>
 </section>
 
@@ -823,7 +840,7 @@ footer{padding-bottom:88px!important}
 <span style="color: #A8A8A0; font-size: 14px; max-width: 280px">Entrenamiento funcional, entrenamiento personal, nutrición y programa Mamá Sherpa.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="a-label" style="color: #8E8E86">Box</span><a href="#metodo" style="text-decoration: none">Método</a><a href="#servicios" style="text-decoration: none">Servicios</a><a href="#horarios" style="text-decoration: none">Horarios</a><a href="#nutricion" style="text-decoration: none">Nutrición</a><a href="#tarifas" style="text-decoration: none">Tarifas</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="a-label" style="color: #8E8E86">Síguenos</span><a href="#" style="text-decoration: none">Instagram</a><a href="#" style="text-decoration: none">TikTok</a><a href="#" style="text-decoration: none">YouTube</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="a-label" style="color: #8E8E86">Síguenos</span><a href="https://www.instagram.com/sherpa_programing/" target="_blank" rel="noopener" style="text-decoration: none">Instagram</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="a-label" style="color: #8E8E86">Legal</span><a href="aviso-legal.html" style="text-decoration: none">Aviso legal</a><a href="privacidad.html" style="text-decoration: none">Privacidad</a><a href="cookies.html" style="text-decoration: none">Cookies</a><a href="#configurar-cookies" style="text-decoration: none">Configurar cookies</a></div>
 </div>
 <div style="padding-top: 24px; font-size: 13px; color: #8E8E86">© 2026 Sherpa Programing</div>
