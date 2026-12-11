@@ -525,6 +525,7 @@ footer{padding-bottom:88px!important}
 .hz-week{display:grid;grid-template-columns:72px repeat(7,minmax(0,116px));justify-content:center;gap:6px;min-width:940px;margin:0 auto}
 .hz-dayhead{font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#A8A8A0;padding:0 4px 14px;border-bottom:1px solid rgba(238,234,226,.14)}
 .hz-time{font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;color:#EEEAE2;padding-top:9px}
+.hz-time,.hz-corner{position:sticky;left:0;z-index:2;background:#121412;box-shadow:6px 0 0 #121412,10px 0 10px -4px rgba(0,0,0,.55)}
 .hz-cell{min-height:40px;border-top:1px solid rgba(238,234,226,.06);padding-top:4px}
 .hz-card{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;box-sizing:border-box;padding:5px 8px;font-size:12px;font-weight:600;line-height:1.25;color:#EEEAE2;background:rgba(238,234,226,.05);border-left:3px solid #FEBD59;transition:opacity .2s ease,background-color .2s ease,color .2s ease}
 .hz-card[data-class="Kids"]{border-left-color:#EEEAE2}
@@ -586,9 +587,7 @@ footer{padding-bottom:88px!important}
       apply();
     });
   });
-  // En móvil el calendario es más ancho que la pantalla: que arranque centrado.
-  var sc = document.querySelector('.hz-scroll');
-  if (sc && sc.scrollWidth > sc.clientWidth) { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; }
+  // En móvil el calendario se desliza en horizontal: arranca en el lunes y la columna de horas queda fija.
 })();
 </script>
 
